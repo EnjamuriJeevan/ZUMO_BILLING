@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zumo Enterprices - Billing</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>ZUMO ENTERPRICES</h1>
+        <p>Billing & Invoice System</p>
+    </header>
+
+
+    <!-- CUSTOMER DETAILS -->
+    <section class="customer-section">
+
+        <div>
+            <label>Bill To / Customer Name</label>
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter customer/shop name">
+        </div>
+
+        <div>
+            <label>Billed Date</label>
+            <input type="date" id="billDate">
+        </div>
+
+        <div>
+            <label>Invoice Number</label>
+            <input
+                type="text"
+                id="invoiceNumber"
+                readonly>
+        </div>
+
+        <div>
+            <label>Payment Method</label>
+
+            <select id="paymentMethod">
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+            </select>
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="products-section">
+
+        <div class="product-top">
+
+            <input
+                type="text"
+                id="productSearch"
+                placeholder="Search product...">
+
+            <button
+                type="button"
+                id="addProductButton">
+                + Add Product
+            </button>
+
+        </div>
+
+        <div
+            id="productList"
+            class="product-list">
+        </div>
+
+    </section>
+
+
+    <!-- BILL -->
+    <section class="bill-section">
+
+        <h2>Selected Items</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Discount %</th>
+                        <th>Amount</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+
+                <tbody id="billItems">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOTALS -->
+    <section class="totals">
+
+        <div>
+            <span>Subtotal:</span>
+            <strong>
+                ₹<span id="subtotal">0.00</span>
+            </strong>
+        </div>
+
+        <div>
+            <span>Total Discount:</span>
+            <strong>
+                ₹<span id="totalDiscount">0.00</span>
+            </strong>
+        </div>
+
+        <div class="gst-row">
+
+            <label>GST %:</label>
+
+            <input
+                type="number"
+                id="gstRate"
+                value="0"
+                min="0"
+                max="100"
+                step="0.01">
+
+        </div>
+
+        <div>
+            <span>GST Amount:</span>
+            <strong>
+                ₹<span id="gstAmount">0.00</span>
+            </strong>
+        </div>
+
+        <div class="grand-total">
+
+            <span>Grand Total:</span>
+
+            <strong>
+                ₹<span id="grandTotal">0.00</span>
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUTTONS -->
+    <section class="buttons">
+
+        <button
+            type="button"
+            id="saveBillButton">
+            Save Bill
+        </button>
+
+        <button
+            type="button"
+            id="printBillButton">
+            Print / Save PDF
+        </button>
+
+        <button
+            type="button"
+            id="newBillButton">
+            New Bill
+        </button>
+
+    </section>
+
+
+    <!-- SALES HISTORY -->
+    <section class="history-section">
+
+        <h2>Sales History</h2>
+
+        <div id="salesHistory"></div>
+
+        <button
+            type="button"
+            class="danger"
+            id="clearHistoryButton">
+            Clear History
+        </button>
+
+    </section>
+
+</div>
+
+
+<!-- PRODUCT MODAL -->
+
+<div
+    id="productModal"
+    class="modal">
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle">
+            Add New Product
+        </h2>
+
+        <label>Product Name</label>
+
+        <input
+            type="text"
+            id="newProductName"
+            placeholder="Enter product name">
+
+
+        <label>Price</label>
+
+        <input
+            type="number"
+            id="newProductPrice"
+            placeholder="Enter price"
+            min="0"
+            step="0.01">
+
+
+        <label>Stock</label>
+
+        <input
+            type="number"
+            id="newProductStock"
+            placeholder="Enter stock"
+            min="0"
+            step="1">
+
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                id="confirmProductButton">
+                Add Product
+            </button>
+
+            <button
+                type="button"
+                id="cancelProductButton">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

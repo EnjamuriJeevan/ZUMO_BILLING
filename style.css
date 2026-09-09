@@ -1,0 +1,424 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+
+/* HEADER */
+
+header {
+    text-align: center;
+    background: #1f2937;
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+
+/* CUSTOMER SECTION */
+
+.customer-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+
+/* PRODUCTS */
+
+.products-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.product-top {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.product-top input {
+    flex: 1;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#addProductButton {
+    background: #2563eb;
+    color: white;
+}
+
+#addProductButton:hover {
+    background: #1d4ed8;
+}
+
+
+/* PRODUCT CARDS */
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background: #fafafa;
+}
+
+.product-card h3 {
+    margin-bottom: 8px;
+}
+
+.product-card p {
+    margin: 5px 0;
+}
+
+.stock {
+    font-weight: bold;
+}
+
+.product-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.add-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.edit-btn {
+    background: #f59e0b;
+    color: white;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.add-btn:hover {
+    background: #15803d;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+
+/* BILL */
+
+.bill-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.bill-section h2,
+.history-section h2 {
+    margin-bottom: 15px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #1f2937;
+    color: white;
+}
+
+.qty-input,
+.discount-input {
+    width: 80px;
+    padding: 7px;
+}
+
+.remove-btn {
+    background: #dc2626;
+    color: white;
+}
+
+
+/* TOTALS */
+
+.totals {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.totals > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.gst-row {
+    align-items: center;
+}
+
+.gst-row input {
+    width: 120px;
+}
+
+.grand-total {
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: none !important;
+}
+
+
+/* MAIN BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#saveBillButton {
+    background: #16a34a;
+    color: white;
+}
+
+#printBillButton {
+    background: #2563eb;
+    color: white;
+}
+
+#newBillButton {
+    background: #6b7280;
+    color: white;
+}
+
+
+/* HISTORY */
+
+.history-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.history-item {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+
+.danger {
+    background: #dc2626;
+    color: white;
+    margin-top: 10px;
+}
+
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    margin-top: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#confirmProductButton {
+    background: #16a34a;
+    color: white;
+}
+
+#cancelProductButton {
+    background: #6b7280;
+    color: white;
+}
+
+
+/* PRINT */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .products-section,
+    .buttons,
+    .history-section,
+    .modal {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+    }
+
+    header {
+        color: black;
+        background: white;
+        border: 1px solid #000;
+    }
+
+    .customer-section,
+    .bill-section,
+    .totals {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    .customer-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 96%;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .customer-section {
+        grid-template-columns: 1fr;
+    }
+
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .product-top {
+        flex-direction: column;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .modal-content {
+        margin: 40px auto;
+    }
+}
